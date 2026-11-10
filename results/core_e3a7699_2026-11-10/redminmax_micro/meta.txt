@@ -1,0 +1,8 @@
+date: 2026-11-10T13:05:19
+vicuna2_benchmarking: 35fcfe7 (dirty)
+vicuna2_core: e3a7699
+cv32a60x: 67cdafd0
+vproc_pipelines: ${VMEM_TOTAL_W}:VLSU 32:VXRESULT,VSLD,VDIV,VALU,VMUL,VREDSUM,VREDMINMAX
+op_w_redminmax: 32
+verilator: Verilator 5.047 devel rev v5.046-202-gbf453361f
+gcc: riscv32-unknown-elf-gcc () 16.1.0
