@@ -4,8 +4,8 @@
 // Same types and signature as the muRISCV-NN port, so benchmark.hpp and the test data are shared.
 #include "../maxpool_muriscv/maxpool_muriscv.hpp"
 
-// Max pooling with one vredmax.vs per window row and channel. Window rows longer than 16 bytes
-// (VLMAX at e8,m1 with VLEN 128) are not supported and return MURISCV_NN_ARG_ERROR.
+// Max pooling with unit-stride loads of whole pixels: masked vredmax.vs per channel for C <= 8,
+// element-wise vmax.vv for C > 8 (see maxpool_redmax.cpp). Any window size and channel count.
 muriscv_nn_status maxpool_redmax_s8(const muriscv_nn_context *ctx,
                                     const muriscv_nn_pool_params *pool_params,
                                     const muriscv_nn_dims *input_dims,
